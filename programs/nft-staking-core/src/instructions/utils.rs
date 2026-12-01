@@ -11,12 +11,6 @@ use crate::errors::StakingError;
 /// Attribute key on the Collection account that tracks how many NFTs are staked.
 pub const TOTAL_STAKED_KEY: &str = "total_staked";
 
-/// Increments or decrements the `total_staked` attribute on the Collection's
-/// Attributes plugin, signing with the update authority PDA.
-///
-/// If the collection has no Attributes plugin yet (collections created before this
-/// feature), it is added on the fly. Decrementing never goes below zero, so NFTs
-/// staked before the counter existed can still be unstaked.
 #[allow(clippy::too_many_arguments)]
 pub fn update_total_staked<'info>(
     mpl_core_program: &AccountInfo<'info>,
