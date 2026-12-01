@@ -5,7 +5,7 @@ mod instructions;
 mod errors;
 use instructions::*;
 
-declare_id!("72Zim5YCQs4goV9mhSAJJwGL4ELgNjjmkKxWC3dSmgGZ");
+declare_id!("2ZQZ9Ph3929t3cCXGJvVzBbmFDyMWg3CJT9tPrwTkh56");
 
 #[program]
 pub mod nft_staking_core {
@@ -31,4 +31,12 @@ pub mod nft_staking_core {
         ctx.accounts.unstake(&ctx.bumps)
     }
 
+    
+    pub fn claim_reward(ctx: Context<ClaimReward>) -> Result<()> {
+        ctx.accounts.claim_rewards(&ctx.bumps)
+    }
+
+    pub fn burn_nft(ctx: Context<BurnNft>) -> Result<()> {
+        ctx.accounts.burn_nft(&ctx.bumps)
+    }
 }

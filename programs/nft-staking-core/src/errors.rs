@@ -16,4 +16,10 @@ pub enum StakingError {
     FreezePeriodNotElapsed,
     #[msg("Overflow")]
     Overflow,
+    #[msg("No rewards to claim yet, at least one full day must have elapsed")]
+    NoRewardsToClaim,
+    #[msg("NFT has no BurnDelegate plugin, it must be (re)staked first")]
+    MissingBurnDelegate,
+    #[msg("Invalid total_staked attribute value on collection")]
+    InvalidTotalStaked,
 }

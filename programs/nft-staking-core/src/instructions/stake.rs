@@ -8,6 +8,7 @@ use mpl_core::{
 };
 use crate::state::Config;
 use crate::errors::StakingError;
+use crate::utils::update_total_staked;
 
 #[derive(Accounts)]
 pub struct Stake<'info> {
@@ -156,6 +157,15 @@ impl<'info> Stake<'info> {
                     .invoke_signed(&[signer_seeds])?;
             }
         }
+        update_total_staked(
+            &self.mpl_core_program.to_account_info(),
+            &self.collection.to_account_info(),
+            &self.user.to_account_info(),
+            &self.update_authority.to_account_info(),
+            &self.system_program.to_account_info(),
+            bumps.update_authority,
+            true,
+        )?;
 
         Ok(())
     }

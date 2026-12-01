@@ -9,6 +9,7 @@ use mpl_core::{
 };
 use crate::state::Config;
 use crate::errors::StakingError;
+use crate::utils::update_total_staked;
 
 // Constant for time calculations
 const SECONDS_PER_DAY: i64 = 86400;
@@ -148,6 +149,16 @@ impl<'info> Unstake<'info> {
             .system_program(&self.system_program.to_account_info())
             .plugin(Plugin::FreezeDelegate(FreezeDelegate { frozen: false }))
             .invoke_signed(&[signer_seeds])?;
+        
+         update_total_staked(
+            &self.mpl_core_program.to_account_info(),
+            &self.collection.to_account_info(),
+            &self.user.to_account_info(),
+            &self.update_authority.to_account_info(),
+            &self.system_program.to_account_info(),
+            bumps.update_authority,
+            false,
+        )?;
 
         // Calculate rewards to the user
         let amount = (staked_time_days as u64)

@@ -1,14 +1,17 @@
 import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import { Program, AnchorProvider } from "@coral-xyz/anchor";
+import { assert } from "chai";
 import { NftStakingCore } from "../target/types/nft_staking_core";
-import { SystemProgram } from "@solana/web3.js";
+import { Keypair, PublicKey, SystemProgram } from "@solana/web3.js";
 import { MPL_CORE_PROGRAM_ID } from "@metaplex-foundation/mpl-core";
-import { ASSOCIATED_TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync, TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { ASSOCIATED_TOKEN_PROGRAM_ID,   getAccount, getAssociatedTokenAddressSync, TOKEN_PROGRAM_ID } from "@solana/spl-token";
 
 const MILLISECONDS_PER_DAY = 86400000;
 const POINTS_PER_STAKED_NFT_PER_DAY = 10_000_000;
 const FREEZE_PERIOD_IN_DAYS = 7;
 const TIME_TRAVEL_IN_DAYS = 8;
+const SECONDS_PER_DAY = 86_400;
+const TIME_TRAVEL_BUFFER_SECONDS = 10;
 
 describe("nft-staking-core", () => {
   // Configure the client to use the local cluster.
@@ -137,7 +140,7 @@ describe("nft-staking-core", () => {
   it("Time travel to the future", async () => {
     // Advance time in milliseconds
     const currentTimestamp = Date.now();
-    await advanceTime({ absoluteTimestamp: currentTimestamp + TIME_TRAVEL_IN_DAYS * MILLISECONDS_PER_DAY });
+    await advanceTime({ absoluteTimestamp: currentTimestamp +(TIME_TRAVEL_IN_DAYS + 10) * MILLISECONDS_PER_DAY });
     console.log("\nTime traveled in days", TIME_TRAVEL_IN_DAYS)
   });
 
@@ -160,7 +163,11 @@ describe("nft-staking-core", () => {
     })
     .rpc();
     console.log("\nYour transaction signature", tx);
-    console.log("User rewards balance", (await provider.connection.getTokenAccountBalance(userRewardsAta)).value.uiAmount);
+      const balance = await provider.connection.getTokenAccountBalance(
+    userRewardsAta
+  );
+
+  console.log("User rewards balance:", balance.value.uiAmount);
   });
 
 
