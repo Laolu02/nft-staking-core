@@ -7,7 +7,7 @@ use mpl_core::{
     accounts::{BaseAssetV1, BaseCollectionV1},
     fetch_plugin,
     instructions::UpdatePluginV1CpiBuilder,
-    types::{Attribute, Attributes, Plugin, PluginType, UpdateAuthority},
+    types::{Attribute, Attributes, FreezeDelegate, Plugin, PluginType, UpdateAuthority},
     ID as MPL_CORE_ID,
 };
 
@@ -107,6 +107,16 @@ impl<'info> ClaimReward<'info> {
             .any(|a| a.key == "staked" && a.value == "true");
         require!(is_staked, StakingError::NotStaked);
 
+        // Claiming must not be a path to an unfrozen staking state. The claim
+        // instruction never modifies this plugin; it also rejects inconsistent
+        // state where the NFT is marked staked but is not actually frozen.
+        let (_, freeze_delegate, _) = fetch_plugin::<BaseAssetV1, FreezeDelegate>(
+            &self.asset.to_account_info(),
+            PluginType::FreezeDelegate,
+        )
+        .map_err(|_| StakingError::AssetNotFrozen)?;
+        require!(freeze_delegate.frozen, StakingError::AssetNotFrozen);
+
         let staked_at: i64 = attributes
             .attribute_list
             .iter()
@@ -192,8 +202,7 @@ impl<'info> ClaimReward<'info> {
 
         msg!(
             "Claimed {} reward tokens for {} staked day(s).",
-            reward_amount,
-            staked_days
+            reward_amount, staked_days
         );
 
         Ok(())

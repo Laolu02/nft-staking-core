@@ -28,7 +28,10 @@ pub fn update_total_staked<'info>(
     match fetch_plugin::<BaseCollectionV1, Attributes>(collection, PluginType::Attributes) {
         // No Attributes plugin on the collection yet: add it with the counter.
         Err(_) => {
-            let initial: u64 = if increment { 1 } else { 0 };
+            // A decrement without an existing counter indicates inconsistent
+            // collection state; do not silently create a zero counter.
+            require!(increment, StakingError::InvalidTotalStaked);
+            let initial: u64 = 1;
             AddCollectionPluginV1CpiBuilder::new(mpl_core_program)
                 .collection(collection)
                 .payer(payer)
@@ -56,7 +59,7 @@ pub fn update_total_staked<'info>(
                     let updated = if increment {
                         current.checked_add(1).ok_or(StakingError::Overflow)?
                     } else {
-                        current.saturating_sub(1)
+                        current.checked_sub(1).ok_or(StakingError::InvalidTotalStaked)?
                     };
                     attribute.value = updated.to_string();
                     found = true;
@@ -64,9 +67,10 @@ pub fn update_total_staked<'info>(
             }
 
             if !found {
+                require!(increment, StakingError::InvalidTotalStaked);
                 attribute_list.push(Attribute {
                     key: TOTAL_STAKED_KEY.to_string(),
-                    value: if increment { "1" } else { "0" }.to_string(),
+                    value: "1".to_string(),
                 });
             }
 

@@ -22,4 +22,6 @@ pub enum StakingError {
     MissingBurnDelegate,
     #[msg("Invalid total_staked attribute value on collection")]
     InvalidTotalStaked,
+    #[msg("Staked NFT is not frozen")]
+    AssetNotFrozen,
 }

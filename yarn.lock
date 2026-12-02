@@ -46,63 +46,134 @@
   dependencies:
     "@msgpack/msgpack" "^3.0.0-beta2"
 
-"@metaplex-foundation/umi-options@^1.4.1":
-  version "1.4.1"
-  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-options/-/umi-options-1.4.1.tgz"
-  integrity sha512-+36Sm16a9GFlheAnqIjsi5lV7+9J9/lhYOcwXK9bkRARucA9evT/dajmpXHUkPOi3JjlVbl3knWvcPkbhyP2Og==
-
-"@metaplex-foundation/umi-public-keys@^1.4.1":
-  version "1.4.1"
-  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-public-keys/-/umi-public-keys-1.4.1.tgz"
-  integrity sha512-UB+MVzK8GIMLYS7qgtl7Qr5fUW36EelUk2VA/VyQJZb2rlQYZu08/whc75uwGhPX2Mr67NzVSoSTkTpUb29zrg==
+"@metaplex-foundation/umi-bundle-defaults@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-bundle-defaults/-/umi-bundle-defaults-1.6.0.tgz"
+  integrity sha512-XiqlvHWW/vI9ycGfIqy2dPMxqjD7MIuJHcg/4bOLQr7yMGSdSUenXvF+hbFd2HiYYGxGt7U3Q4Uq48is+IhiRQ==
   dependencies:
-    "@metaplex-foundation/umi-serializers-encodings" "^1.4.1"
+    "@metaplex-foundation/umi-downloader-http" "^1.6.0"
+    "@metaplex-foundation/umi-eddsa-web3js" "^1.6.0"
+    "@metaplex-foundation/umi-http-fetch" "^1.6.0"
+    "@metaplex-foundation/umi-program-repository" "^1.6.0"
+    "@metaplex-foundation/umi-rpc-chunk-get-accounts" "^1.6.0"
+    "@metaplex-foundation/umi-rpc-web3js" "^1.6.0"
+    "@metaplex-foundation/umi-serializer-data-view" "^1.6.0"
+    "@metaplex-foundation/umi-transaction-factory-web3js" "^1.6.0"
 
-"@metaplex-foundation/umi-serializers-core@^1.4.1":
-  version "1.4.1"
-  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-serializers-core/-/umi-serializers-core-1.4.1.tgz"
-  integrity sha512-xLI2ZEFJYoVdlQQMeKNLBsi56qQ2xC7htWDa30gqw/hhuMy3W82MtgLiK/3tU96MNi86TKSNVOdXmY815/QJsg==
+"@metaplex-foundation/umi-downloader-http@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-downloader-http/-/umi-downloader-http-1.6.0.tgz"
+  integrity sha512-Kk27iWw0zY2UYR1kRYZWhsoksuYVmqaaNjr5r2nt8tdusOY7pEcpULyo9qgdPtrv7dOwBbCmKZccPfeNRRVPUg==
 
-"@metaplex-foundation/umi-serializers-encodings@^1.4.1":
-  version "1.4.1"
-  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-serializers-encodings/-/umi-serializers-encodings-1.4.1.tgz"
-  integrity sha512-KnIp8T3mSMoDI5gmLre6UZMZpBVZ5tpZsAaLLfuiSfRolUsBLo90gmXJWwUWWZihhcvaN0xMdyx+k1KK+nwK9Q==
+"@metaplex-foundation/umi-eddsa-web3js@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-eddsa-web3js/-/umi-eddsa-web3js-1.6.0.tgz"
+  integrity sha512-B8/RlJpiqmjlblohVN/34Saik0lQ1tsrJ3njUSwss6ZNDVyRzfYf89+G/jin9GgaE4V845dZ/vK9cftulKLSSw==
   dependencies:
-    "@metaplex-foundation/umi-serializers-core" "^1.4.1"
+    "@metaplex-foundation/umi-web3js-adapters" "^1.6.0"
+    "@noble/curves" "^1.0.0"
+    yaml "^2.7.0"
 
-"@metaplex-foundation/umi-serializers-numbers@^1.4.1":
-  version "1.4.1"
-  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-serializers-numbers/-/umi-serializers-numbers-1.4.1.tgz"
-  integrity sha512-vk5f6QTdudXJDyyZAO7IDNiGRkF70nLdx4LBCvstbmTv2535HinV06R1mBRA9dx20D6SxRASdw33BH3mAYPfbQ==
+"@metaplex-foundation/umi-http-fetch@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-http-fetch/-/umi-http-fetch-1.6.0.tgz"
+  integrity sha512-ZOQ4XCoyxPg+yQ4qlAnh+08LfIR4622SQGrvyn/ReVCtA8pj96QzH0MzIQjk7DxFAbPKHyWWlBcPsI9KRZhzNw==
   dependencies:
-    "@metaplex-foundation/umi-serializers-core" "^1.4.1"
+    node-fetch "^2.6.7"
 
-"@metaplex-foundation/umi-serializers@^1.4.1":
-  version "1.4.1"
-  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-serializers/-/umi-serializers-1.4.1.tgz"
-  integrity sha512-DnuTBS+6Ycjaz1BsOKmUZCJcdyJooIpiJ5gy/snhmh8YKDAZuxezBqRzKSR/pKPXieURbL/UPCdJ6a9OFCjcYQ==
-  dependencies:
-    "@metaplex-foundation/umi-options" "^1.4.1"
-    "@metaplex-foundation/umi-public-keys" "^1.4.1"
-    "@metaplex-foundation/umi-serializers-core" "^1.4.1"
-    "@metaplex-foundation/umi-serializers-encodings" "^1.4.1"
-    "@metaplex-foundation/umi-serializers-numbers" "^1.4.1"
+"@metaplex-foundation/umi-options@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-options/-/umi-options-1.6.0.tgz"
+  integrity sha512-kFamaTg/MDXKLP9XsSvIw66hQ0fVOR4a63iaZtXJCoFuCoxTRQZAHu7S6tVDbeIIGaqB0gO6qYX0RSjxluXhQQ==
 
-"@metaplex-foundation/umi@^1.4.1", "@metaplex-foundation/umi@>=0.8.2 <2.0.0":
-  version "1.4.1"
-  resolved "https://registry.npmjs.org/@metaplex-foundation/umi/-/umi-1.4.1.tgz"
-  integrity sha512-GGdmKsZq8nGInhjk8jpW4h4pNX8eZgTChnosvBmX/4lTznu+nOJuIsgO9r7LuUkR8zaSfjUheC/T5e7AtRku+g==
+"@metaplex-foundation/umi-program-repository@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-program-repository/-/umi-program-repository-1.6.0.tgz"
+  integrity sha512-4u9+gIR31o9WfSRWYgkpAugDjMiV0HkAHPhT+eT3hiYbHIW6w9ygAhrS6yHshU5dApOGFV+5mfdEdLl1mBJycg==
+
+"@metaplex-foundation/umi-public-keys@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-public-keys/-/umi-public-keys-1.6.0.tgz"
+  integrity sha512-RzTi8WkjTOB40LPL/4162bSb6p6vknlJj56JLaiMXsfzkshhxRb+LpuWjI6zm/IGXlpGaFLQrkIos0BT6FzBAA==
   dependencies:
-    "@metaplex-foundation/umi-options" "^1.4.1"
-    "@metaplex-foundation/umi-public-keys" "^1.4.1"
-    "@metaplex-foundation/umi-serializers" "^1.4.1"
+    "@metaplex-foundation/umi-serializers-encodings" "^1.6.0"
+
+"@metaplex-foundation/umi-rpc-chunk-get-accounts@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-rpc-chunk-get-accounts/-/umi-rpc-chunk-get-accounts-1.6.0.tgz"
+  integrity sha512-j05YNi1VeQwXIrYv5nF1yYz9JTqrR87HXDTp5JmJlhw9DebuKl1j1BQBA9NAEY6hfEfmeDgR5aFa8grmuu3muQ==
+
+"@metaplex-foundation/umi-rpc-web3js@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-rpc-web3js/-/umi-rpc-web3js-1.6.0.tgz"
+  integrity sha512-Dl+yP9EbNNeZ/1J5Nd+0HfoxV+N6B5pOfC8KO2G+rP7g441X+MvRnBIW3d2dmmmaBnQJSOyegcetKsWeNr6l7g==
+  dependencies:
+    "@metaplex-foundation/umi-web3js-adapters" "^1.6.0"
+
+"@metaplex-foundation/umi-serializer-data-view@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-serializer-data-view/-/umi-serializer-data-view-1.6.0.tgz"
+  integrity sha512-ejRTWfyYCzkRg58e96wiZVjP1uooDuxliyQyR7cpXF1VWsoiwincys9J9VMSr+P9DtU6B3LyyiS72kqcqNyJ8w==
+
+"@metaplex-foundation/umi-serializers-core@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-serializers-core/-/umi-serializers-core-1.6.0.tgz"
+  integrity sha512-5AJvEK4j9oAjRtrjBcNdDYzY7opYVKVlblFwcMp0GHM+xB3/OMW6UpeuZPk6sHDbhQArFpFycpBqRT9heE6w4Q==
+
+"@metaplex-foundation/umi-serializers-encodings@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-serializers-encodings/-/umi-serializers-encodings-1.6.0.tgz"
+  integrity sha512-ZZSnbsVJOABJcopQzTTU6Ek99O9tJItkoq+nb/EtDOkzQGhtfQjxpgnoKbgoGnguwbQNuvgM41sPRHHmL0XMig==
+  dependencies:
+    "@metaplex-foundation/umi-serializers-core" "^1.6.0"
+
+"@metaplex-foundation/umi-serializers-numbers@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-serializers-numbers/-/umi-serializers-numbers-1.6.0.tgz"
+  integrity sha512-pr48YJoCv6sow/j24jelUfq0zkxK5FQeQEG9FFycRdL/SXVBV6A+dOCVwt7lr7FPTHoftjoJcFCgBufI6mbbbw==
+  dependencies:
+    "@metaplex-foundation/umi-serializers-core" "^1.6.0"
+
+"@metaplex-foundation/umi-serializers@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-serializers/-/umi-serializers-1.6.0.tgz"
+  integrity sha512-O0lPPjJGdOx5uxlE/BASErtLonD7BoMi5a0QIazRGAJzaApq/0Nup4QT9oGOPuhE1zncxhhK/rTAfNAqYoA2ng==
+  dependencies:
+    "@metaplex-foundation/umi-options" "^1.6.0"
+    "@metaplex-foundation/umi-public-keys" "^1.6.0"
+    "@metaplex-foundation/umi-serializers-core" "^1.6.0"
+    "@metaplex-foundation/umi-serializers-encodings" "^1.6.0"
+    "@metaplex-foundation/umi-serializers-numbers" "^1.6.0"
+
+"@metaplex-foundation/umi-transaction-factory-web3js@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-transaction-factory-web3js/-/umi-transaction-factory-web3js-1.6.0.tgz"
+  integrity sha512-ybV7up3/bOfhtDoNlnzbmioqZ5/oyLA23LmUS+u9+VhWIqEw8gvbDcJr3nvN5pfV5kT/aPGyQe8UhjWqSEKTuQ==
+  dependencies:
+    "@metaplex-foundation/umi-web3js-adapters" "^1.6.0"
+
+"@metaplex-foundation/umi-web3js-adapters@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi-web3js-adapters/-/umi-web3js-adapters-1.6.0.tgz"
+  integrity sha512-9gqyxi1LORSvDTD8CDAD5Q+O+ehby/OIgRY0/845OM0w3f5SpzAp5BTegzRkJUjsd/H9XsIn/8UZt7meNfEfnQ==
+  dependencies:
+    buffer "^6.0.3"
+
+"@metaplex-foundation/umi@^1.6.0", "@metaplex-foundation/umi@>=0.8.2 <2.0.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@metaplex-foundation/umi/-/umi-1.6.0.tgz"
+  integrity sha512-zN6/mzMXB9zujqJTP4XMpBPKbZZcDw6rA3oPF42mvvb6BZxUOpL9hCylqozbiaF+b1Wz9R3tjnTAQ4wMtfFBEA==
+  dependencies:
+    "@metaplex-foundation/umi-options" "^1.6.0"
+    "@metaplex-foundation/umi-public-keys" "^1.6.0"
+    "@metaplex-foundation/umi-serializers" "^1.6.0"
 
 "@msgpack/msgpack@^3.0.0-beta2":
   version "3.1.3"
   resolved "https://registry.npmjs.org/@msgpack/msgpack/-/msgpack-3.1.3.tgz"
   integrity sha512-47XIizs9XZXvuJgoaJUIE2lFoID8ugvc0jzSHP+Ptfk8nTbnR8g788wv48N03Kx0UkAv559HWRQ3yzOgzlRNUA==
 
-"@noble/curves@^1.9.7":
+"@noble/curves@^1.0.0", "@noble/curves@^1.9.7":
   version "1.9.7"
   resolved "https://registry.npmjs.org/@noble/curves/-/curves-1.9.7.tgz"
   integrity sha512-gbKGcRUYIjA3/zCCNaWDciTMFI0dCkvou3TL8Zmy5Nc7sJ47a0jtOeZoTaMxkuqRo9cRhjOdZJXegxYE5FN/xw==
@@ -242,7 +313,7 @@
     "@solana/spl-token-metadata" "^0.1.6"
     buffer "^6.0.3"
 
-"@solana/web3.js@^1.32.0", "@solana/web3.js@^1.69.0", "@solana/web3.js@^1.95.3", "@solana/web3.js@^1.95.5":
+"@solana/web3.js@^1.32.0", "@solana/web3.js@^1.69.0", "@solana/web3.js@^1.95.3", "@solana/web3.js@^1.95.5", "@solana/web3.js@^1.99.0":
   version "1.99.0"
   resolved "https://registry.npmjs.org/@solana/web3.js/-/web3.js-1.99.0.tgz"
   integrity sha512-QZYQ2T1z6xWisoyALPq25i/QZTsRlM02BABtAsfaQ1p8wX4SdTfxrKTRue/ZZqrhNVh5oL7T/DUFiTS9DRgxow==
@@ -482,13 +553,6 @@ buffer@^6.0.3, buffer@~6.0.3, buffer@6.0.3:
     base64-js "^1.3.1"
     ieee754 "^1.2.1"
 
-bufferutil@^4.0.1:
-  version "4.1.0"
-  resolved "https://registry.npmjs.org/bufferutil/-/bufferutil-4.1.0.tgz"
-  integrity sha512-ZMANVnAixE6AWWnPzlW2KpUrxhm9woycYvPOo67jWHyFowASTEd9s+QN1EIMsSDtwhIxN4sWE1jotpuDUIgyIw==
-  dependencies:
-    node-gyp-build "^4.3.0"
-
 camelcase@^6.0.0, camelcase@^6.3.0:
   version "6.3.0"
   resolved "https://registry.npmjs.org/camelcase/-/camelcase-6.3.0.tgz"
@@ -705,6 +769,11 @@ fs.realpath@^1.0.0:
   version "1.0.0"
   resolved "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz"
   integrity sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==
+
+fsevents@~2.3.2:
+  version "2.3.3"
+  resolved "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz"
+  integrity sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==
 
 get-caller-file@^2.0.5:
   version "2.0.5"
@@ -959,17 +1028,12 @@ nanoid@3.3.1:
   resolved "https://registry.npmjs.org/nanoid/-/nanoid-3.3.1.tgz"
   integrity sha512-n6Vs/3KGyxPQd6uO0eH4Bv0ojGSUvuLlIHtC3Y0kEO23YRge8H9x1GCzLn28YX0H66pMkxuaeESFq4tKISKwdw==
 
-node-fetch@^2.7.0:
+node-fetch@^2.6.7, node-fetch@^2.7.0:
   version "2.7.0"
   resolved "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz"
   integrity sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==
   dependencies:
     whatwg-url "^5.0.0"
-
-node-gyp-build@^4.3.0:
-  version "4.8.4"
-  resolved "https://registry.npmjs.org/node-gyp-build/-/node-gyp-build-4.8.4.tgz"
-  integrity sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==
 
 normalize-path@^3.0.0, normalize-path@~3.0.0:
   version "3.0.0"
@@ -1224,13 +1288,6 @@ undici-types@~7.16.0:
   resolved "https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz"
   integrity sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==
 
-utf-8-validate@^5.0.2, utf-8-validate@>=5.0.2:
-  version "5.0.10"
-  resolved "https://registry.npmjs.org/utf-8-validate/-/utf-8-validate-5.0.10.tgz"
-  integrity sha512-Z6czzLq4u8fPOyx7TU6X3dvUZVvoJmxSQ+IcrlmagKhilxlhZgxPK6C5Jqbkw1IDUmFTM+cz9QDnnLTwDz/2gQ==
-  dependencies:
-    node-gyp-build "^4.3.0"
-
 uuid@^8.3.2:
   version "8.3.2"
   resolved "https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz"
@@ -1289,6 +1346,11 @@ y18n@^5.0.5:
   version "5.0.8"
   resolved "https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz"
   integrity sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==
+
+yaml@^2.7.0:
+  version "2.9.1"
+  resolved "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz"
+  integrity sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==
 
 yargs-parser@^20.2.2, yargs-parser@20.2.4:
   version "20.2.4"

@@ -11,7 +11,7 @@ use mpl_core::{
     ID as MPL_CORE_ID,
 };
 
-use crate::{errors::StakingError, state::Config};
+use crate::{errors::StakingError, state::Config, utils::update_total_staked};
 
 const SECONDS_PER_DAY: i64 = 86_400;
 
@@ -107,6 +107,14 @@ impl<'info> BurnNft<'info> {
             .parse()
             .map_err(|_| StakingError::InvalidTimestamp)?;
 
+        // A valid staked asset must still have its FreezeDelegate active.
+        let (_, freeze_delegate, _) = fetch_plugin::<BaseAssetV1, FreezeDelegate>(
+            &self.nft.to_account_info(),
+            PluginType::FreezeDelegate,
+        )
+        .map_err(|_| StakingError::AssetNotFrozen)?;
+        require!(freeze_delegate.frozen, StakingError::AssetNotFrozen);
+
         // The program must be able to burn on the owner's behalf.
         fetch_plugin::<BaseAssetV1, BurnDelegate>(
             &self.nft.to_account_info(),
@@ -157,6 +165,19 @@ impl<'info> BurnNft<'info> {
             .system_program(Some(&self.system_program.to_account_info()))
             .invoke_signed(&[ua_seeds])?;
 
+        // Keep collection-level statistics accurate when a staked NFT is
+        // permanently destroyed. Solana transaction atomicity rolls this back
+        // if a later operation fails.
+        update_total_staked(
+            &self.mpl_core_program.to_account_info(),
+            &self.collection.to_account_info(),
+            &self.user.to_account_info(),
+            &self.update_authority.to_account_info(),
+            &self.system_program.to_account_info(),
+            bumps.update_authority,
+            false,
+        )?;
+
         // Mint the reward tokens to the user's ATA, signed by the config PDA.
         mint_to_checked(
             CpiContext::new_with_signer(
@@ -174,9 +195,7 @@ impl<'info> BurnNft<'info> {
 
         msg!(
             "Burned staked NFT, minted {} reward tokens ({} accrued + {} bonus).",
-            total_reward,
-            accrued,
-            bonus
+            total_reward, accrued, bonus
         );
 
         Ok(())

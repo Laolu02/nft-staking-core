@@ -4,7 +4,7 @@ use mpl_core::{
     accounts::{BaseAssetV1, BaseCollectionV1}, 
     fetch_plugin, 
     instructions::{AddPluginV1CpiBuilder, UpdatePluginV1CpiBuilder}, 
-    types::{Attribute, Attributes, FreezeDelegate, Plugin, PluginAuthority, PluginType, UpdateAuthority}
+    types::{Attribute, Attributes, BurnDelegate, FreezeDelegate, Plugin, PluginAuthority, PluginType, UpdateAuthority}
 };
 use crate::state::Config;
 use crate::errors::StakingError;
@@ -156,6 +156,23 @@ impl<'info> Stake<'info> {
                     .plugin(Plugin::FreezeDelegate(FreezeDelegate { frozen: true }))
                     .invoke_signed(&[signer_seeds])?;
             }
+        }
+        // Install the BurnDelegate once. The collection update-authority PDA
+        // owns this plugin, allowing this program to burn only assets in its
+        // controlled collection after validating the staked attributes.
+        if fetch_plugin::<BaseAssetV1, BurnDelegate>(
+            &self.nft.to_account_info(),
+            PluginType::BurnDelegate,
+        ).is_err() {
+            AddPluginV1CpiBuilder::new(&self.mpl_core_program.to_account_info())
+                .asset(&self.nft.to_account_info())
+                .collection(Some(&self.collection.to_account_info()))
+                .payer(&self.user.to_account_info())
+                .authority(Some(&self.user.to_account_info()))   // must be the owner, not the PDA
+                .system_program(&self.system_program.to_account_info())
+                .plugin(Plugin::BurnDelegate(BurnDelegate {}))
+                .init_authority(PluginAuthority::UpdateAuthority) // the PDA gets the burn power here
+                .invoke()?;  
         }
         update_total_staked(
             &self.mpl_core_program.to_account_info(),

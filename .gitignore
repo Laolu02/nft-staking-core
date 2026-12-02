@@ -6,4 +6,5 @@ node_modules
 test-ledger
 .yarn
 /.surfpool/logs
-/runbooks/deployment
+/runbooks/
+/screenshot/screenshot1.png
